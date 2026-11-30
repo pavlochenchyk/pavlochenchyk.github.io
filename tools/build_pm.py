@@ -43,19 +43,18 @@ def company(html, marker, new_block, name):
     return swap(html, pattern, new_block, f"company {name}", regex=True)
 
 
-ROLE = "Product Manager &middot; Growth &amp; Monetization"
+ROLE = "Product Manager &middot; Acquisition, Activation, Retention, Monetization"
 
 SUMMARY = (
-    "Product manager with 10+ years in web and mobile, 4+ of them in product ownership roles, with a UX and research background. I focus on growth and monetization in subscription, marketplace and e-commerce products. Most recently I led a subscription iOS app at NODERA Group, a venture builder, from idea to MVP in 2 months: CAC −74%, predicted LTV +44% from pricing, activation 36% → 55%. Before that, as Head of Product &amp; Design at Develux, a multi-product EdTech company (C-level), I grew marketplace first-order conversion by 12.5% and second-order conversion by 6.9% through A/B tests. Earlier I founded an e-commerce business. I work AI-first, from prototypes in code to data analysis."
+    "Product manager with 10+ years in web and mobile, 4+ of them in product ownership roles, with a UX and research background. I work across the whole growth loop, from acquisition and activation to retention and monetization, in subscription, marketplace and e-commerce products. Most recently I led a subscription iOS app at NODERA Group, a venture builder, from idea to MVP in 2 months: CAC −74%, predicted LTV +44% from pricing, activation 36% → 55%, week-3 retention ×2. Before that, as Head of Product &amp; Design at Develux, a multi-product EdTech company (C-level), I grew marketplace first-order conversion by 12.5% and repeat-order conversion by 6.9% through A/B tests. Earlier I founded an e-commerce business. I work AI-first, from prototypes in code to data analysis."
 )
 
 SKILLS = {
     "designer": ("Product", "Product skills", [
         "Product strategy and roadmap", "Discovery and customer research",
-        "Hypothesis prioritization", "A/B testing", "Product analytics",
-        "Retention and engagement"]),
+        "Hypothesis prioritization", "A/B testing", "Product analytics"]),
     "founder": ("Growth &amp; business", "Growth and business skills", [
-        "Conversion funnels (web-to-app, marketplace)", "Onboarding and paywall optimization", "Pricing experiments",
+        "Conversion funnels (web-to-app, marketplace)", "Activation and retention", "Onboarding and paywall optimization", "Pricing experiments",
         "Subscription monetization", "User acquisition across paid and organic channels", "Creative testing",
         "P&amp;L and financial forecasting", "Unit economics"]),
     "manager": ("Leadership", "Leadership skills", [
@@ -95,7 +94,7 @@ READBERRY = company_block("&#8220;NODERA-Group&#8221;", "Venture builder", [job(
         'Took a subscription iOS app from discovery to an MVP launch in 2 months to test unit economics on real traffic; owned strategy, roadmap and P&amp;L.',
         'Cut customer acquisition cost by 74% by finding a high-intent audience and scaling creative testing in Meta and Apple Search Ads.',
         'Built a web-to-app funnel (web quiz &#8594; paywall &#8594; app) and grew 30-day ARPPU by 37% with intro offers and longer plans.',
-        'Raised activation by 53% and doubled week-3 retention by improving the core product experience.',
+        'Doubled week-3 retention and raised activation by 53% by improving the core product, including turning quizzes into a standalone feature.',
     ])])
 
 DEVELUX = company_block("&#8220;DEVELUX&#8221;", "Multiproduct EdTech company", [job(
@@ -103,7 +102,7 @@ DEVELUX = company_block("&#8220;DEVELUX&#8221;", "Multiproduct EdTech company", 
         'Part of the C-level team reporting to the CEO; set product strategy and priorities for 3+ products and grew the product design and research team from 2 to 17 people.',
         'Co-owned product discovery and delivery: feature roadmap, hypothesis backlog and success metrics.',
         'Cut time from hypothesis to release by 43% and raised the share of initiatives hitting their success metric 1.5&#215; (<a href="#develux">case study</a>).',
-        'On a freelance marketplace, grew first-order conversion by 12.5% and second-order conversion by 6.9% through A/B-tested funnel improvements (<a href="#writers">case study</a>).',
+        'On a freelance marketplace, ran A/B tests that improved first purchase and retention: first-order conversion +12.5%, repeat-order conversion +6.9% (<a href="#writers">case study</a>).',
         'Set up UX Research and UX Writing and a shared insight hub that feeds product discovery.',
     ], note="Promoted from Lead Product Designer (Mar 2023 &ndash; Jan 2024)")])
 
@@ -137,7 +136,7 @@ def build():
     desc_design = ("Pavlo Chenchyk — Head of Design and Design Lead with 10+ years in product design. "
                    "Former Chief Design Officer who grew a design and research team from 2 to 17 people.")
     desc_pm = ("Pavlo Chenchyk — product and design manager with 10+ years of building web and mobile products. "
-               "Growth and monetization across subscription, marketplace and e-commerce products.")
+               "Growth across acquisition, activation, retention and monetization in subscription, marketplace and e-commerce products.")
     h = swap(h, f'content="{desc_design}"', f'content="{desc_pm}"', "meta descriptions", count=2)
     h = swap(h, '<meta property="og:title" content="Pavlo Chenchyk — Head of Design · Design Lead">',
              '<meta property="og:title" content="Pavlo Chenchyk — Product &amp; Design Manager">', "og title")
