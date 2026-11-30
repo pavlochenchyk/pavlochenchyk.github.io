@@ -46,7 +46,7 @@ def company(html, marker, new_block, name):
 ROLE = "Product Manager &middot; Growth &amp; Retention"
 
 SUMMARY = (
-    "Product manager with 10+ years in web and mobile, 4+ of them in product ownership roles, with a UX and research background. I focus on growth and retention in subscription, marketplace and e-commerce products. Most recently I led a subscription iOS app from idea to MVP in 2 months: CAC −74%, LTV +44%, activation 36% → 55%, week-3 retention ×2. Before that, as Head of Product &amp; Design, I grew marketplace first-order conversion by 12.5% and repeat-order conversion by 6.9% through A/B tests. Earlier I founded an e-commerce business. I work AI-first, from prototypes in code to data analysis."
+    "Hands-on product manager with 10+ years in web and mobile, 4+ of them in product ownership roles, with a UX and research background. I focus on growth and retention in subscription, marketplace and e-commerce products. Most recently I led a subscription iOS app from idea to MVP in 2 months: CAC −74%, LTV +44%, activation 36% → 55%, week-3 retention ×2. Before that, as Head of Product &amp; Design, I grew marketplace first-order conversion by 12.5% and repeat-order conversion by 6.9% through A/B tests. Earlier I founded an e-commerce business. I work AI-first, from prototypes in code to data analysis."
 )
 
 SKILLS = {
