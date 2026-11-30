@@ -43,10 +43,10 @@ def company(html, marker, new_block, name):
     return swap(html, pattern, new_block, f"company {name}", regex=True)
 
 
-ROLE = "Product Manager &middot; Acquisition, Activation, Retention, Monetization"
+ROLE = "Product Manager &middot; Growth &amp; Retention"
 
 SUMMARY = (
-    "Product manager with 10+ years in web and mobile, 4+ of them in product ownership roles, with a UX and research background. I work across the whole growth loop, from acquisition and activation to retention and monetization, in subscription, marketplace and e-commerce products. Most recently I led a subscription iOS app at NODERA Group, a venture builder, from idea to MVP in 2 months: CAC −74%, predicted LTV +44% from pricing, activation 36% → 55%, week-3 retention ×2. Before that, as Head of Product &amp; Design at Develux, a multi-product EdTech company (C-level), I grew marketplace first-order conversion by 12.5% and repeat-order conversion by 6.9% through A/B tests. Earlier I founded an e-commerce business. I work AI-first, from prototypes in code to data analysis."
+    "Product manager with 10+ years in web and mobile, 4+ of them in product ownership roles, with a UX and research background. I focus on growth and retention in subscription, marketplace and e-commerce products, from acquisition and monetization to bringing users back. Most recently I led a subscription iOS app at NODERA Group, a venture builder, from idea to MVP in 2 months: CAC −74%, predicted LTV +44% from pricing, activation 36% → 55%, week-3 retention ×2. Before that, as Head of Product &amp; Design at Develux, a multi-product EdTech company (C-level), I grew marketplace first-order conversion by 12.5% and repeat-order conversion by 6.9% through A/B tests. Earlier I founded an e-commerce business. I work AI-first, from prototypes in code to data analysis."
 )
 
 SKILLS = {
@@ -136,7 +136,7 @@ def build():
     desc_design = ("Pavlo Chenchyk — Head of Design and Design Lead with 10+ years in product design. "
                    "Former Chief Design Officer who grew a design and research team from 2 to 17 people.")
     desc_pm = ("Pavlo Chenchyk — product and design manager with 10+ years of building web and mobile products. "
-               "Growth across acquisition, activation, retention and monetization in subscription, marketplace and e-commerce products.")
+               "Growth and retention across subscription, marketplace and e-commerce products.")
     h = swap(h, f'content="{desc_design}"', f'content="{desc_pm}"', "meta descriptions", count=2)
     h = swap(h, '<meta property="og:title" content="Pavlo Chenchyk — Head of Design · Design Lead">',
              '<meta property="og:title" content="Pavlo Chenchyk — Product &amp; Design Manager">', "og title")
