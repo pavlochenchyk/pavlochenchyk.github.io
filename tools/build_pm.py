@@ -130,15 +130,15 @@ PROMODO = company_block("&#8220;PROMODO&#8221;", "Digital marketing agency", [
 def build():
     h = SRC.read_text(encoding="utf-8")
 
-    h = swap(h, "<title>Pavlo Chenchyk — Head of Design · Design Lead</title>",
+    h = swap(h, "<title>Pavlo Chenchyk — Product Designer · Growth &amp; Design Leadership</title>",
              "<title>Pavlo Chenchyk — Product &amp; Design Manager</title>", "title")
 
-    desc_design = ("Pavlo Chenchyk — Head of Design and Design Lead with 10+ years in product design. "
+    desc_design = ("Pavlo Chenchyk — Product designer and design leader with 10+ years in product design. "
                    "Former Chief Design Officer who grew a design and research team from 2 to 17 people.")
     desc_pm = ("Pavlo Chenchyk — product and design manager with 10+ years of building web and mobile products. "
                "Growth and retention across subscription, marketplace and e-commerce products.")
     h = swap(h, f'content="{desc_design}"', f'content="{desc_pm}"', "meta descriptions", count=2)
-    h = swap(h, '<meta property="og:title" content="Pavlo Chenchyk — Head of Design · Design Lead">',
+    h = swap(h, '<meta property="og:title" content="Pavlo Chenchyk — Product Designer · Growth &amp; Design Leadership">',
              '<meta property="og:title" content="Pavlo Chenchyk — Product &amp; Design Manager">', "og title")
     h = swap(h, '<meta property="og:url" content="https://pavlochenchyk.github.io/">',
              '<meta property="og:url" content="https://pavlochenchyk.github.io/pm/">', "og url")
@@ -225,7 +225,7 @@ def build():
                         r"\g<1>" + target + r"\g<2>", "next after " + view_id)
 
     # About.
-    h = swap(h, '<p class="about__role">Head of Design &middot; Design Lead &middot; Wroclaw, Poland</p>',
+    h = swap(h, '<p class="about__role">Product Designer &middot; Growth &amp; Design Leadership &middot; Wroclaw, Poland</p>',
              f'<p class="about__role">{ROLE} &middot; Wroclaw, Poland</p>', "about role")
     h = swap(h, f'href="{CV_DESIGN}"', f'href="{CV_PM}"', "cv links", count=2)
     h = re_sub_once(h, r'(<h2 class="about__h">Summary</h2><p>).*?(</p>)', r"\g<1>" + SUMMARY + r"\g<2>", "summary")
