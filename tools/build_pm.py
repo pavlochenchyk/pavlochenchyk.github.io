@@ -18,7 +18,7 @@ SRC = ROOT / "index.html"
 OUT = ROOT / "pm" / "index.html"
 CV_PM = "assets/Pavlo_Chenchyk_CV_Product_Manager.pdf"
 CV_DESIGN = "assets/Pavlo_Chenchyk_CV_Head_of_Design.pdf"
-PARTS = ROOT / "tools" / "pm_parts"  # PM-only blocks (Readberry case); the design version never sees them
+PARTS = ROOT / "tools" / "pm_parts"  # PM-only blocks (marketplace experiments)
 
 
 def swap(html, pattern, repl, name, count=1, regex=False):
@@ -160,7 +160,6 @@ def build():
     h = swap(h, '<img src="assets/cover-develux.jpg?v=3" width="580" height="355" alt="Develux — building a design and research function, leadership case"',
              '<img src="assets/cover-develux-pm.jpg" width="580" height="355" alt="Develux — product processes across product management, design and research"', "develux cover")
     # Scroll reveal: include the Readberry case.
-    h = swap(h, "var CASES=['rocken','tabletki','develux','writers'];", "var CASES=['readberry','rocken','tabletki','develux','writers'];", "reveal cases")
     # Roles ring: PM version reads "Product • Manager • Designer" from the start.
     h = swap(h, 'aria-label="Designer, manager, product"', 'aria-label="Product, manager, designer"', "ring label")
     h = swap(h, 'DESIGNER&#160;&#8226;&#160;MANAGER&#160;&#8226;&#160;PRODUCT&#160;&#8226;&#160;',
@@ -208,38 +207,22 @@ def build():
              '\n  </div>' + exp + '</div>\n<a class="totop" href="#wr-top"', "writers exp2+3", regex=True)
     h = swap(h, "</head>", "<style>" + (PARTS / "wr_exp.css").read_text(encoding="utf-8") + "</style></head>", "writers exp css")
     h = swap(h, "</body>", (PARTS / "wr_exp.js.html").read_text(encoding="utf-8") + "</body>", "writers exp js")
-    # Order: Readberry, marketplace, Develux, Rocken, Tabletki.
-    card = re.search(r'<article class="project">(?:(?!</article>).)*?href="#writers"(?:(?!</article>).)*?</article>\n?', h, flags=re.S)
-    if not card:
-        sys.exit("build_pm: writers card not found")
-    h = h.replace(card.group(0), "", 1)
-    rb_card = (PARTS / "readberry_card.html").read_text(encoding="utf-8")
+    # Order: Readberry, marketplace, Develux, Rocken, Tabletki (the design version has Readberry after the marketplace).
+    cards = {}
+    for key in ("readberry", "writers"):
+        m = re.search(r'<article class="project">(?:(?!</article>).)*?href="#' + key + r'"(?:(?!</article>).)*?</article>\n?', h, flags=re.S)
+        if not m:
+            sys.exit(f"build_pm: {key} card not found")
+        cards[key] = m.group(0)
+        h = h.replace(m.group(0), "", 1)
     h = swap(h, '<div class="projects">\n<article class="project">',
-             '<div class="projects">\n' + rb_card + card.group(0) + '<article class="project">', "projects start")
+             '<div class="projects">\n' + cards["readberry"] + cards["writers"] + '<article class="project">', "projects start")
     if not (h.find('href="#readberry" aria-label') < h.find('href="#writers" aria-label') < h.find('href="#develux" aria-label')):
         sys.exit("build_pm: cards are not in the order readberry, writers, develux")
     # Next-case chain in the same order: readberry -> writers -> develux -> rocken -> tabletki -> readberry.
-    nxt = 'class="back back--next" href="#'
-    h = swap(h, nxt + 'develux"', nxt + '@readberry"', "next after tabletki")
-    h = swap(h, nxt + 'rocken"', nxt + '@develux"', "next after writers")
-    h = swap(h, nxt + 'writers"', nxt + '@rocken"', "next after develux")
-    h = h.replace(nxt + '@', nxt)
-
-    # Readberry case (PM only): view, styles, router, show-reel modal.
-    view = (PARTS / "readberry_view.html").read_text(encoding="utf-8")
-    h = swap(h, '</section><section class="view" id="view-writers" hidden>',
-             '</section>' + view + '<section class="view" id="view-writers" hidden>', "readberry view")
-    css = (PARTS / "readberry.css").read_text(encoding="utf-8")
-    # Before the main stylesheet, so the dark-theme --bg rules that follow win over the beige canvas.
-    h = swap(h, "<style>:root{color-scheme:light;box-sizing:border-box}",
-             "<style>" + css + "</style><style>:root{color-scheme:light;box-sizing:border-box}", "readberry css")
-    h = swap(h, "develux:'view-develux'};", "develux:'view-develux',readberry:'view-readberry'};", "router views")
-    h = swap(h, "if(/^dx-/.test(h)) return {view:'develux',anchor:h};",
-             "if(/^dx-/.test(h)) return {view:'develux',anchor:h};\n    if(/^rb-/.test(h)) return {view:'readberry',anchor:h};", "router rb anchors")
-    h = swap(h, "all.forEach(function(v){v.hidden=v.id!==views[r.view];});",
-             "all.forEach(function(v){v.hidden=v.id!==views[r.view];});document.documentElement.setAttribute('data-view',r.view);", "router data-view")
-    js = (PARTS / "readberry.js.html").read_text(encoding="utf-8")
-    h = swap(h, "</body>", js + "</body>", "readberry js")
+    for view_id, target in (("readberry", "writers"), ("writers", "develux"), ("develux", "rocken"), ("tabletki", "readberry")):
+        h = re_sub_once(h, r'(<section class="view" id="view-' + view_id + r'"[^>]*>(?:(?!<section class="view").)*?class="back back--next" href="#)[a-z]+(")',
+                        r"\g<1>" + target + r"\g<2>", "next after " + view_id)
 
     # About.
     h = swap(h, '<p class="about__role">Head of Design &middot; Design Lead &middot; Wroclaw, Poland</p>',
