@@ -46,7 +46,7 @@ def company(html, marker, new_block, name):
 ROLE = "Product Manager &middot; Growth &amp; Retention"
 
 SUMMARY = (
-    "Product manager with 10+ years in web and mobile, 4+ of them in product ownership roles, with a UX and research background. I focus on growth and retention in subscription, marketplace and e-commerce products, and work AI-first, from prototypes in code to data analysis. Most recently, as a hands-on PM and founder, I took a subscription iOS app from idea to MVP in 2 months: 30-day ARPPU +37%, activation 36% → 55%, week-3 retention ×2. Before that, as Head of Product &amp; Design, I grew marketplace first-order conversion by 12.5% and repeat-order conversion by 6.9% through A/B tests. Earlier I founded an e-commerce business."
+    "Product manager with 10+ years in web and mobile, 4+ of them in product ownership roles, with a UX and research background. I focus on growth and retention in subscription, marketplace and e-commerce products, and work AI-first, from prototypes in code to data analysis. Most recently, as a hands-on PM and founder, I took a subscription iOS app from idea to MVP in 2 months: ARPPU D30 +37%, predicted LTV +42%, activation 36% → 55%, week-3 retention ×2. Before that, as Head of Product &amp; Design, I grew marketplace first-order conversion by 12.5% and repeat-order conversion by 6.9% through A/B tests. Earlier I founded an e-commerce business."
 )
 
 SKILLS = {
@@ -93,7 +93,7 @@ READBERRY = company_block("&#8220;NODERA-Group&#8221;", "Venture builder", [job(
     "Mar 2026 &ndash; Nov 2026", [
         'Took a subscription iOS app from discovery to an MVP launch in 2 months to test unit economics on real traffic; owned strategy, roadmap and P&amp;L.',
         'Cut customer acquisition cost by 74% by finding a high-intent audience and scaling creative testing in Meta and Apple Search Ads.',
-        'Built a web-to-app funnel (web quiz &#8594; paywall &#8594; app) and grew 30-day ARPPU by 37% with intro offers and longer plans.',
+        'Built a web-to-app funnel (web quiz &#8594; paywall &#8594; app) and grew ARPPU D30 by 37% with intro offers and longer plans.',
         'Doubled week-3 retention and raised activation by 53% by improving the core product, including turning quizzes into a standalone feature.',
     ])])
 
