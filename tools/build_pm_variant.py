@@ -36,9 +36,21 @@ def main():
     if e < 0:
         sys.exit("build_pm_variant: end of tabletki view not found")
     h = h[:s] + h[e:]
-    # next-case chain: rocken -> readberry
-    h = re.sub(r'(<section class="view" id="view-rocken"[^>]*>(?:(?!<section class="view").)*?class="back back--next" href="#)tabletki(")',
-               r"\g<1>readberry\g<2>", h, count=1, flags=re.S)
+    # order for this version: marketplace, Readberry, Develux, Rocken
+    cards = {}
+    for key in ("writers", "readberry"):
+        cm = re.search(r'<article class="project">(?:(?!</article>).)*?href="#' + key + r'"(?:(?!</article>).)*?</article>\n?', h, flags=re.S)
+        if not cm:
+            sys.exit(f"build_pm_variant: {key} card not found")
+        cards[key] = cm.group(0)
+        h = h.replace(cm.group(0), "", 1)
+    h = once(h, '<div class="projects">\n', '<div class="projects">\n' + cards["writers"] + cards["readberry"], "projects start")
+    # next-case chain in the same order: writers -> readberry -> develux -> rocken -> writers
+    for view_id, target in (("writers", "readberry"), ("readberry", "develux"), ("rocken", "writers")):
+        pat = r'(<section class="view" id="view-' + view_id + r'"[^>]*>(?:(?!<section class="view").)*?class="back back--next" href="#)[a-z]+(")'
+        if len(re.findall(pat, h, flags=re.S)) != 1:
+            sys.exit("build_pm_variant: next link of " + view_id + " not found")
+        h = re.sub(pat, r"\g<1>" + target + r"\g<2>", h, count=1, flags=re.S)
     if 'href="#tabletki"' in h:
         sys.exit("build_pm_variant: a link to #tabletki is left")
     # router and reveal
