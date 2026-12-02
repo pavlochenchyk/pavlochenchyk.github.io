@@ -261,3 +261,5 @@ def re_sub_once(h, pattern, repl, name):
 
 if __name__ == "__main__":
     build()
+    import runpy
+    runpy.run_path(str(Path(__file__).with_name("build_pm_variant.py")), run_name="__main__")
