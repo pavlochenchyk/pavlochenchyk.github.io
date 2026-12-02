@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build pm2/index.html: the PM page without the Tabletki.ua case (unlisted, noindex).
+"""Build product/index.html: the PM page without the Tabletki.ua case (unlisted, noindex).
+
+Also writes tools/cv/cv_pm_product.html, the PM CV with links to /product/; its PDF is
+product/Pavlo_Chenchyk_CV_Product_Manager.pdf.
 
 Run after tools/build_pm.py (build_pm.py calls it at the end).
 """
@@ -9,7 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "pm" / "index.html"
-OUT = ROOT / "pm2" / "index.html"
+OUT = ROOT / "product" / "index.html"
+CV_SRC = ROOT / "tools" / "cv" / "cv_pm.html"
+CV_OUT = ROOT / "tools" / "cv" / "cv_pm_product.html"
 
 
 def once(h, old, new, label):
@@ -43,7 +48,16 @@ def main():
     h = once(h, "'tabletki',", "", "CASES")
     # unlisted page: no indexing, own URL
     h = once(h, '<meta property="og:url" content="https://pavlochenchyk.github.io/pm/">',
-             '<meta property="og:url" content="https://pavlochenchyk.github.io/pm2/"><meta name="robots" content="noindex">', "og:url")
+             '<meta property="og:url" content="https://pavlochenchyk.github.io/product/"><meta name="robots" content="noindex">', "og:url")
+    # own CV copy, with portfolio links to this page
+    n = h.count('href="../assets/Pavlo_Chenchyk_CV_Product_Manager.pdf"')
+    if n == 0:
+        sys.exit("build_pm_variant: CV link not found")
+    h = h.replace('href="../assets/Pavlo_Chenchyk_CV_Product_Manager.pdf"', 'href="Pavlo_Chenchyk_CV_Product_Manager.pdf"')
+    cv = CV_SRC.read_text(encoding="utf-8")
+    if "https://pavlochenchyk.github.io/pm/" not in cv:
+        sys.exit("build_pm_variant: CV portfolio links not found")
+    CV_OUT.write_text(cv.replace("https://pavlochenchyk.github.io/pm/", "https://pavlochenchyk.github.io/product/"), encoding="utf-8")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(h, encoding="utf-8")
     print(f"build_pm_variant: wrote {OUT.relative_to(ROOT)} ({len(h):,} chars)")
